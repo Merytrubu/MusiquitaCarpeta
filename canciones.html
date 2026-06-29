@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Canciones</title>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+    
+<body>
+ 
+    <h1>Registro de Canciones Favoritas</h1>
+ 
+    <div class="contenedor">
+ 
+        <!-- FORMULARIO -->
+        <div class="formulario-box">
+            <h2>Nueva Canción</h2>
+            <form id="formulario">
+ 
+                <!-- Nombre de la canción -->
+                <div class="campo">
+                    <label for="cancion">Nombre de la canción:</label>
+                    <input type="text" id="cancion" name="cancion" placeholder="Ej. Bohemian Rhapsody"/>
+                    <span class="mensaje-error" id="error-cancion">El nombre es requerido (mín. 2 caracteres).</span>
+                </div>
+ 
+                <!-- Artista -->
+                <div class="campo">
+                    <label for="artista">Artista o banda:</label>
+                    <input type="text" id="artista" name="artista" placeholder="Ej. Queen"/>
+                    <span class="mensaje-error" id="error-artista">El artista es requerido.</span>
+                </div>
+ 
+                <!-- Comentario (textarea) -->
+                <div class="campo">
+                    <label for="comentario">¿Por qué te gusta?</label>
+                    <textarea id="comentario" name="comentario" placeholder="Escribe un comentario..."></textarea>
+                    <span class="mensaje-error" id="error-comentario">El comentario es requerido (mín. 10 caracteres).</span>
+                </div>
+ 
+                <!-- Género (select) -->
+                <div class="campo">
+                    <label for="genero">Género musical:</label>
+                    <select id="genero" name="genero">
+                        <option value="">-- Selecciona un género --</option>
+                        <option value="Rock">Rock</option>
+                        <option value="Pop">Pop</option>
+                        <option value="Hip-Hop">Hip-Hop</option>
+                        <option value="Electrónica">Electrónica</option>
+                        <option value="Reggaeton">Reggaeton</option>
+                        <option value="Clásica">Clásica</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                    <span class="mensaje-error" id="error-genero">Selecciona un género.</span>
+                </div>
+ 
+                <!-- Calificación (radio) -->
+                <div class="campo">
+                    <label>Calificación:</label>
+                    <div class="opciones-radio">
+                        <label><input type="radio" name="calificacion" value="Buena"/> Buena</label>
+                        <label><input type="radio" name="calificacion" value="Excelente"/> Excelente</label>
+                        <label><input type="radio" name="calificacion" value="Obra maestra"/> Obra maestra</label>
+                    </div>
+                    <span class="mensaje-error" id="error-calificacion">Selecciona una calificación.</span>
+                </div>
+ 
+                <!-- Checkbox de términos -->
+                <div class="campo-checkbox">
+                    <input type="checkbox" id="terminos" name="terminos"/>
+                    <label for="terminos">Acepto terminos y condiciones</label>
+                </div>
+                <span class="mensaje-error" id="error-terminos" style="margin-top:-10px; margin-bottom:10px;">Debes confirmar antes de registrar.</span>
+ 
+                <div class="botones">
+                    <button type="reset" id="btnLimpiar">Limpiar</button>
+                    <button type="submit">Registrar</button>
+                </div>
+ 
+            </form>
+        </div>
+ 
+        <!-- TABLA DE REGISTROS -->
+        <div class="tabla-box">
+            <h2>Canciones registradas</h2>
+            <table id="tabla">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Canción</th>
+                        <th>Artista</th>
+                        <th>Género</th>
+                        <th>Calificación</th>
+                    </tr>
+                </thead>
+                <tbody id="cuerpo-tabla">
+                    <tr>
+                        <td colspan="5" class="sin-registros">Aún no hay canciones registradas.</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+ 
+    </div>
+ 
+    <script>
+        const formulario = document.getElementById("formulario");
+        let contador = 1;
+ 
+        // Función para mostrar error en un campo
+        function mostrarError(inputId, errorId) {
+            const input = document.getElementById(inputId);
+            const error = document.getElementById(errorId);
+            if (input) input.classList.add("input-error");
+            error.style.display = "block";
+        }
+ 
+        // Función para limpiar error de un campo
+        function limpiarError(inputId, errorId) {
+            const input = document.getElementById(inputId);
+            const error = document.getElementById(errorId);
+            if (input) input.classList.remove("input-error");
+            error.style.display = "none";
+        }
+ 
+        // Limpiar todos los errores cuando se presiona Limpiar
+        document.getElementById("btnLimpiar").addEventListener("click", () => {
+            limpiarError("cancion", "error-cancion");
+            limpiarError("artista", "error-artista");
+            limpiarError("comentario", "error-comentario");
+            limpiarError("genero", "error-genero");
+            document.getElementById("error-calificacion").style.display = "none";
+            document.getElementById("error-terminos").style.display = "none";
+        });
+ 
+        formulario.addEventListener("submit", (e) => {
+            e.preventDefault();
+ 
+            let hayErrores = false;
+ 
+            // Validar canción
+            const cancion = document.getElementById("cancion").value.trim();
+            if (cancion === "" || cancion.length < 2) {
+                mostrarError("cancion", "error-cancion");
+                hayErrores = true;
+            } else {
+                limpiarError("cancion", "error-cancion");
+            }
+ 
+            // Validar artista
+            const artista = document.getElementById("artista").value.trim();
+            if (artista === "") {
+                mostrarError("artista", "error-artista");
+                hayErrores = true;
+            } else {
+                limpiarError("artista", "error-artista");
+            }
+ 
+            // Validar comentario
+            const comentario = document.getElementById("comentario").value.trim();
+            if (comentario === "" || comentario.length < 10) {
+                mostrarError("comentario", "error-comentario");
+                hayErrores = true;
+            } else {
+                limpiarError("comentario", "error-comentario");
+            }
+ 
+            // Validar género
+            const genero = document.getElementById("genero").value;
+            if (genero === "") {
+                mostrarError("genero", "error-genero");
+                hayErrores = true;
+            } else {
+                limpiarError("genero", "error-genero");
+            }
+ 
+            // Validar radio (calificación)
+            const calificacionSeleccionada = document.querySelector('input[name="calificacion"]:checked');
+            const errorCalificacion = document.getElementById("error-calificacion");
+            if (!calificacionSeleccionada) {
+                errorCalificacion.style.display = "block";
+                hayErrores = true;
+            } else {
+                errorCalificacion.style.display = "none";
+            }
+ 
+            // Validar checkbox
+            const terminos = document.getElementById("terminos").checked;
+            const errorTerminos = document.getElementById("error-terminos");
+            if (!terminos) {
+                errorTerminos.style.display = "block";
+                hayErrores = true;
+            } else {
+                errorTerminos.style.display = "none";
+            }
+ 
+            // Si no hay errores, agregar a la tabla
+            if (!hayErrores) {
+                const cuerpo = document.getElementById("cuerpo-tabla");
+ 
+                // Quitar el mensaje de "sin registros" si existe
+                const sinRegistros = cuerpo.querySelector(".sin-registros");
+                if (sinRegistros) {
+                    sinRegistros.parentElement.remove();
+                }
+ 
+                const fila = document.createElement("tr");
+                fila.innerHTML = `
+                    <td>${contador}</td>
+                    <td>${cancion}</td>
+                    <td>${artista}</td>
+                    <td>${genero}</td>
+                    <td>${calificacionSeleccionada.value}</td>
+                `;
+                cuerpo.appendChild(fila);
+                contador++;
+ 
+                formulario.reset();
+            }
+        });
+    </script>
+ 
+</body>
+</html>
+ 
